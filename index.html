@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-UCvKXY+DgLAizensW4PPedJ2Ta3MOaGnQTqpXvb0XsQ='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-HqkclibScTVfYTMfyQKLk/s+4vskE/PAUIbJJs4f+Wg='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Explore a fictional AI fairness case. Trace research uptake from citing papers to a petition and test how a new letter and audit register affect the response.">
+<meta name="description" content="Explore a fictional case on fairness in data streams. Trace research uptake from citing papers to a petition and test how a new letter and audit register affect the response.">
 <link rel="icon" href="data:,">
 <title>EB-1A Agent · From a CV to a petition and an RFE response</title>
 <style>
@@ -138,6 +138,67 @@ html[lang="zh-Hans"] h1{letter-spacing:-.01em;line-height:1.25}html[lang="zh-Han
 @media(max-width:450px){.start .card-h{gap:7px}.role-link{font-size:13px;gap:5px}.start .card-h>svg{display:none}.start .card-h h2{font-size:16px}.start .card-h{padding:12px 13px}}
 @media(max-width:370px){.start .card-h .role-link{font-size:12px}.start .card-h h2{font-size:15px}.start .card-h .role-link svg{display:none}}
 
+/* The question changes independently of the citation and the saved petition. */
+.question-lab{padding:16px 22px 18px;background:white;border-bottom:1px solid var(--line)}
+.q-top,.q-verdict,.q-annotation,.q-answer,.q-top .groupbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.q-top h2{font-size:16px;margin-right:6px}.q-top>.link{margin-left:auto;font-size:14px}
+.q-top .groupbar{gap:3px;max-width:100%}.q-top .segment{font-size:14px;white-space:normal}
+.q-question{font:21px/1.34 var(--serif);color:var(--navy);margin:13px 0 11px}
+.q-verdict{flex-wrap:nowrap;align-items:stretch;gap:21px}
+.q-annotation{font-size:13px;column-gap:13px;row-gap:1px;align-content:center;color:var(--slate);width:33%;flex:none}
+.q-author{color:var(--ink);display:block;width:100%;font-weight:650;font-size:15px}
+.q-answer{font-size:14px;line-height:1.42;gap:11px;flex-wrap:nowrap;border-left:1px solid var(--line);padding-left:20px}
+.q-answer>.pill{flex:none}.q-answer>.warn{background:#fef1dc;color:#804510}.q-annotation b{color:var(--navy)}
+#report-panel .matches .cap{flex-wrap:wrap}#report-panel .choice .titleline{max-width:100%}
+#report-panel>.question-lab{grid-column:1/-1}.q-top button{min-height:34px}
+#report-panel .citation-checks{margin-top:2px}#report-panel .excerpt{gap:9px;padding-top:15px;padding-bottom:15px}
+#report-panel .quote{font-size:19px}#report-panel .entry .letters{font-size:18px}
+#report-panel .source-h{min-height:58px}#report-panel .cap{min-height:58px;padding:14px 18px}
+#report-panel .seg-help{color:var(--slate)}.lab-case .role-note{font-size:13px;margin-top:1px;color:var(--slate)}
+@media(max-width:980px){
+ .q-top>.link{margin:0}.q-top{gap:6px 10px}.q-annotation{width:31%;column-gap:9px}
+}
+@media(max-width:830px){
+ #report-panel>.question-lab{grid-column:auto}
+ .q-verdict,.q-answer{flex-wrap:wrap;gap:8px}.q-annotation{width:100%}.q-author{width:auto}
+ .q-answer{border:0;padding:0;align-items:flex-start}.q-answer>span+span{flex:1;min-width:130px}
+ .q-top>div{order:3;flex-basis:100%}.q-top>.link{margin-left:auto;font-size:13px}.q-top .segment{flex:1;line-height:1.24;padding:6px 8px}
+ .q-top .groupbar{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.q-top .groupbar button{height:100%}
+}
+@media(max-width:580px){
+ .question-lab{padding:11px 13px 14px}.q-top .segment{font-size:12.5px;padding:5px 2px}
+ .q-question{font-size:19px;margin:11px 0 8px}.q-annotation{font-size:12.5px;gap:2px 10px}
+ .q-author{width:100%}.q-top .link{font-size:12.5px}.q-top h2{font-size:15px;margin:0}
+ .q-answer>span+span{font-size:13px}.q-verdict{gap:9px}
+ #report-panel .cap{min-height:0;padding:10px 14px}
+ .counts .breakdown{padding:5px 12px 15px;gap:4px}.breakdown .ratetable :is(th,td){padding:6px 2px}
+ .breakdown .ratetable,.breakdown .ratetable th{font-size:12.5px}
+ .breakdown .ratetable th:not(:first-child){font-size:12px}.breakdown .ratetable th:first-child{max-width:95px}
+}
+@media(max-width:380px){
+ .q-top .groupbar{display:flex;flex-direction:column;align-items:stretch}.q-top .groupbar .segment{min-height:29px}
+ .q-top>.link{margin:0}.q-top{justify-content:space-between;column-gap:5px}.q-top h2{font-size:14px}
+ .breakdown .ratetable tbody th{max-width:68px}.breakdown .ratetable :is(th,td){font-size:12px}
+ .counts .breakdown{padding-inline:7px}
+}
+@media(min-width:981px){
+ .q-top .groupbar{display:inline-flex;flex-wrap:nowrap}.q-top .segment{flex:0 0 auto;white-space:nowrap;padding:7px 13px}
+ #report-panel .choice{min-height:78px;gap:4px;padding:8px 16px}
+ #report-panel .maincol .excerpt{flex-grow:0}#report-panel .maincol .entry{flex-grow:1}
+}
+@media(max-width:830px){
+ #report-panel{grid-template-columns:minmax(0,1fr)}
+ #report-panel .matches{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #report-panel .choice .pill{max-width:100%;white-space:normal;text-align:left;line-height:1.27}
+ #report-panel .choice{min-width:0}.q-top>div,.q-top .segment{min-width:0}
+}
+@media(max-width:380px){
+ #report-panel .choice{padding:8px;gap:5px}#report-panel .choice .pill{padding:4px;font-size:11px}
+ #report-panel .choice-name{font-size:13px}#report-panel .choice-name .fine{font-size:11px}
+ #report-panel .choice-name .pill{display:inline-flex}
+ .question-lab{padding-inline:11px}.q-top .quick-case{font-size:12px}.q-top .quick-case svg{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -176,7 +237,7 @@ const routes=['materials','papers','report','ranking','petition','rfe','response
 const nextTo=key=>routes.indexOf(key);
 const urlLang=()=>new URL(location.href).searchParams.get('lang')==='zh';
 let zh=urlLang(),current='',ticket=0,visited=new Set(),cache={},viewer={};
-const defaults=()=>({read:false,role:'writer',tableOpen:false,pick:'use',topic:'fair',bits:2,testPaper:'use',period:'windows',basis:'field',style:'prose',section:'impact',letter:false,log:false});
+const defaults=()=>({read:false,role:'writer',tableOpen:false,goal:'independent',pick:'use',topic:'fair',bits:2,testPaper:'use',period:'windows',basis:'field',style:'prose',section:'impact',letter:false,log:false});
 let S=defaults();
 const T=(en,cn)=>zh?cn:en;
 const getChoice=()=>S.letter?(S.log?'both':'letter'):(S.log?'log':'none');
@@ -201,7 +262,7 @@ function chromeUI(){
  document.documentElement.lang=zh?'zh-Hans':'en';
  document.title=(current==='agents'?T('Agent roles','智能体分工'):current==='response'?T('Response package','补件文书'):current==='experiment'?T('Evidence tests','证据测试'):labels[at])+' · EB-1A Agent';
  $('mast').innerHTML=`<button class="skip" data-act="skip">${T('Skip to content','跳转到正文')}</button>
- <div class="mast"><div class="bar shell spread"><button class="brand" data-act="go:materials"><span class="seal">${ic('book',23)}</span>EB-1A Agent<span class="case">${T('AI fairness · Fictional case','AI 公平性 · 虚构案例')}</span></button>
+ <div class="mast"><div class="bar shell spread"><button class="brand" data-act="go:materials"><span class="seal">${ic('book',23)}</span>EB-1A Agent<span class="case">${T('Fairness in data streams · Fictional case','数据流公平性 · 虚构案例')}</span></button>
  <div class="cluster"><span class="env ${D.offline?'':'live'}">${D.offline?T('Interactive replay','交互回放'):T('Local checks','本地核验')}</span>
  ${button('go:agents',ic('network',16)+'<span class="extra">'+T('Agent roles','智能体分工')+'</span>','topcmd roles','aria-label="'+T('Agent roles','智能体分工')+'"'+(current==='agents'?' aria-current="page"':''))}
  ${button('lang',T('中文','English'),'topcmd')}${button('about',ic('info',16)+'<span class="extra">'+T('How it works','运行方式')+'</span>','topcmd','aria-label="'+T('How it works','运行方式')+'"')}
@@ -226,7 +287,7 @@ function materials(){
  [T('Authorship','论文署名'),T('Read the CV and match the publications to full papers.','读取简历中的论文条目，匹配完整论文。')],
  [T('Judging the work of others','评审他人工作'),T('The editor confirms twelve completed reviews across five years.','编辑确认她在五年间完成了 12 次审稿。')],
  [T('Original contributions','原创贡献'),T('Find out who adopted her method and what it let them do.','追踪谁采用了她的方法，以及解决了什么问题。')]];
- return intro(T('Step 1 of 6  ·  Applicant materials','第 1 步，共 6 步  ·  申请人提供材料'),T('From AI fairness research to an EB-1A petition','从 AI 公平性研究到 EB-1A 申请'),T('Mira Vale is preparing a U.S. extraordinary ability petition. Can she show that another lab used her fairness audit? Follow the agent from her CV to the exact words it can support.','Mira Vale 正在准备美国 EB-1A 杰出人才申请。怎样证明另一家实验室采用了她的公平性审计方法？从简历出发，看智能体找到哪些原句，又怎样据此起草申请信。'),jump('experiment',T('Try two evidence tests','直接体验两项证据测试'),'btn'))+
+ return intro(T('Step 1 of 6  ·  Applicant materials','第 1 步，共 6 步  ·  申请人提供材料'),T('Can a fairness audit support an EB-1A petition?','公平性审计如何写进 EB-1A 申请信？'),T('Mira Vale is preparing a U.S. extraordinary ability petition. Can she show that another lab used her fairness audit? Follow the agent from her CV to the exact words it can support.','Mira Vale 正在准备美国 EB-1A 杰出人才申请。怎样证明另一家实验室采用了她的公平性审计方法？从简历出发，看智能体找到哪些原句，又怎样据此起草申请信。'),jump('experiment',T('Try two evidence tests','直接体验两项证据测试'),'btn'))+
  `<div class="grid wide"><section class="box filepanel"><div class="profile spread"><div class="flex"><div class="avatar">MV</div><div><h2>Dr. Mira Vale</h2><div class="fine">${T('Machine learning · Linden Quay Computing Lab','机器学习研究员 · Linden Quay Computing Lab')}</div></div></div>${badge(T('5 files','5 份材料'),'ok','folder')}</div>
  ${rows.map(([key,ico,a,b])=>button('view:'+key+':1',`<span class="letterico">${ic(ico,21)}</span><span class="grow"><h3>${a}</h3><span class="fine">${b}</span></span>${ic('chev',17)}`,'file')).join('')}</section>
  <section class="box start">${S.read?head('ok',T('Three lines of argument','本例选择的三条主线'),badge(T('Chosen by Vale','申请人已选择'),'ok')):head('page',T('What the agent prepares','智能体会准备什么'),button('go:agents',ic('network',16)+T('Who decides?','角色分工'),'link role-link'))}
@@ -250,6 +311,66 @@ function papers(){
  bar('materials','report',T('Build Citation Report','生成引用报告'));
 }
 
+// The six passages were labeled when this fictional case was built.
+// Ask a different question of the same passage without changing that label.
+function claimResult(r,goal){
+ const role=r.type;
+ const valid=r.exact && r.anchored;
+ const use=valid && r.substantive && ['uses_method','extends_method'].includes(role);
+ const benchmark=valid && role==='compares_against';
+ if(goal==='benchmark')return benchmark;
+ if(goal==='independent')return use && r.independent && r.eligible;
+ return goal==='uptake' && use;
+}
+const roleName=type=>({
+ uses_method:T('Use','采用'),extends_method:T('Extension','扩展'),
+ compares_against:T('Comparison','比较'),background_only:T('Background','背景')
+})[type];
+// Prefer the same rhetorical role. The original report order breaks ties.
+function selectPassage(papers,key,goal){
+ const r=papers[key];
+ const candidates=Object.entries(papers).filter(([id,p])=>id!==key && claimResult(p,goal));
+ if(!candidates.length)return null;
+ return (candidates.find(([,p])=>p.type===r.type)||candidates[0])[0];
+}
+function claimControl(papers,r){
+ const goal=S.goal;
+ const options=[['uptake',T('Use or extension','采用或扩展')],['independent',T('Independent uptake','独立采用或扩展')],['benchmark',T('Benchmark comparison','基线比较')]];
+ const questions={
+  uptake:T('Did the authors apply or extend Vale’s method beyond a benchmark comparison?','作者是否实际采用或扩展了 Vale 的方法，超出了基线比较的用途？'),
+  independent:T('Did another team use or extend Vale’s method without sharing authors with her paper?','与原作署名无重合的团队是否实际采用或扩展了 Vale 的方法？'),
+  benchmark:T('Did the authors evaluate Vale’s method as a baseline?','作者是否把 Vale 的方法作为基线进行比较？')
+ };
+ const yes=claimResult(r,goal),n=Object.values(papers).filter(x=>claimResult(x,goal)).length;
+ const cause=goal==='independent' && !r.independent
+   ?T('Vale extended her own method. Switch to “Use or extension” or inspect a matching paper by another author.','Vale 扩展了自己的方法。可切到「采用或扩展」，或查看另一位作者的论文。')
+   :goal==='benchmark'
+   ?(yes?T('The study explicitly uses the audit as a comparator.','这篇论文明确将该方法用作对照基线。'):T('This passage gives no benchmark comparison with Vale’s audit.','原句没有将 Vale 的方法作为基线进行比较。'))
+   :r.type==='compares_against'?T('The study reports a comparison. Adoption requires evidence of use beyond that comparison.','这篇论文报告的是比较。要主张实际采用，还需证明作者在比较之外使用了这一方法。')
+   :r.type==='background_only'?T('This passage mentions Vale’s method without attributing implementation to it.','这段文字提到 Vale 的方法，未说明作者实际采用了它。')
+   :!r.independent?T('The extension is documented even though Vale wrote both papers.','原文记录了扩展这件事，两篇论文的作者都是 Vale。')
+   :goal==='independent'?T('The study '+(r.type==='uses_method'?'used':'extended')+' Vale’s audit. The two papers share no authors.','引文说明作者实际'+(r.type==='uses_method'?'采用':'扩展')+'了该方法，两篇论文署名无重合。')
+   :T('The passage describes '+(r.type==='uses_method'?'a specific application':'a specific extension')+'. Authorship is irrelevant to this question.','原句具体说明如何'+(r.type==='uses_method'?'使用':'扩展')+'该方法。这项主张不要求作者独立。');
+ const self=S.pick==='self';
+ const alternative=yes?null:selectPassage(papers,S.pick,goal);
+ const next=yes?(self?'extend':'self'):alternative;
+ const label=alternative?T('Inspect a match · ','查看支持证据 · ')+papers[alternative].authors:
+   self?T('Compare with Venn','对照 Venn 的论文'):T('Try Vale’s own paper','试试 Vale 自己的论文');
+ return `<section class="question-lab" aria-labelledby="question-title" data-claim="${goal}" data-result="${yes?'supported':'unsupported'}">
+  <div class="q-top"><h2 id="question-title">${T('Test a claim','选择要检验的主张')}</h2>
+  <div role="group" aria-labelledby="question-title">${selector('goal',options)}</div>
+  ${next?button('pair',esc(label)+ic('arrow',15),'link quick-case','data-next="'+next+'" data-alternative="'+!!alternative+'"'):''}</div>
+  <div class="q-question">${questions[goal]}</div>
+  <div class="q-verdict" aria-live="polite" aria-atomic="true">
+    <div class="q-annotation"><span class="q-author">${esc(r.authors)} · ${r.year}</span>
+    <span class="q-role">${T('Citation role','引用用途')} · <b>${roleName(r.type)}</b></span>
+    <span class="q-authors">${r.independent?T('No shared authors','署名无重合'):T('Shared author','署名重合')}</span></div>
+    <div class="q-answer">${badge(yes?T('Supported','有依据'):T('Unsupported','依据不足'),yes?'ok':'warn',yes?'check':'info')}<span>${cause}</span></div>
+  </div>
+  <span class="access">${n} ${T('of six passages support the selected claim.','条引文支持所选主张，共六条。')}</span>
+ </section>`;
+}
+
 function report(){
  const papers=cache.papers,k=S.pick,r=papers[k];
  const relation={
@@ -266,15 +387,15 @@ function report(){
  const pg=k==='extend'?12:10;
 
  const quote=(str,marked)=>`<blockquote class="quote" lang="en">“${marked?'<mark>'+esc(str)+'</mark>':esc(str)}”</blockquote>`;
- return intro(T('Step 3 of 6  ·  Citation Report','第 3 步，共 6 步  ·  Citation Report 引用报告'),T('Which sentences show the contribution?','哪些引用原句能体现她的贡献？'),T('Select a citing paper to compare its exact words with the argument in Vale’s petition. Two of the six reviewed papers document independent use or extension.','选择一篇引用文献，对照原句、含义和申请信的实际写法。六篇经审阅的样文中有两篇记录了其他研究者如何采用或扩展她的工作。'),doc('report',T('Open Citation Report','打开引用报告 PDF'),1,'btn','page'))+
- `<section id="report-panel" class="box cites"><div class="matches"><div class="cap"><strong>${T('Citing papers','引用论文')}</strong>${badge(T('2 selected','入选 2 篇'),'ok','check')}</div>
- ${Object.entries(papers).map(([id,x])=>button('set:pick:'+id,`<span class="choice-name">${x.authors}<span class="fine">${x.year}</span></span><span class="titleline">${esc(x.title)}</span>${badge(relation[id],x.eligible?'ok':'',x.eligible?'check':'')}`,'choice '+(id===k?'sel':''),'aria-pressed="'+(k===id)+'"')).join('')}</div>
+ return intro(T('Step 3 of 6  ·  Citation Report','第 3 步，共 6 步  ·  Citation Report 引用报告'),T('Which passages support this claim?','哪些引文能支持这一主张？'),T('A citation’s role describes how the authors treated Vale’s method. We assigned each role when we wrote the six examples. Switch the claim to see which passages support it.','引用用途说明作者如何对待 Vale 的方法。我们编写六篇虚构样文时就标注好了用途。切换要检验的主张，比较哪些原文可以支持它。'),doc('report',T('Open Citation Report','打开引用报告 PDF'),1,'btn','page'))+
+ `<section id="report-panel" class="box cites">${claimControl(papers,r)}<div class="matches"><div class="cap"><strong>${T('Citing papers','引用论文')}</strong>${badge(Object.values(papers).filter(x=>claimResult(x,S.goal)).length+T(' of 6 support it',' / 6 篇支持'),'ok','check')}</div>
+ ${Object.entries(papers).map(([id,x])=>button('set:pick:'+id,`<span class="choice-name">${x.authors}<span class="fine">${x.year}</span></span><span class="titleline">${esc(x.title)}</span>${badge(relation[id],claimResult(x,S.goal)?'ok':'',claimResult(x,S.goal)?'check':'')}`,'choice '+(id===k?'sel':''),'aria-pressed="'+(k===id)+'"')).join('')}</div>
  <div class="maincol"><div class="source-h"><h2>${T(r.eligible?'What the citing paper reports':'What this reference says',r.eligible?'引用论文原文':'正文如何引用')} </h2>${doc(k,r.authors+' ('+r.year+T('), p. 1',')，第 1 页'))}</div>
  <div class="excerpt"><div class="kicker">${r.outcome?T('Methods and results','方法与结果'):T('Methods','方法')}</div>
- ${quote(r.text,r.eligible)}${r.outcome?quote(r.outcome,false):''}
+ ${quote(r.text,claimResult(r,S.goal))}${r.outcome?quote(r.outcome,false):''}
  <div class="why"><b>${T('Why this matters','能证明什么？')}</b>&ensp;${explain[k]}</div><div class="checklist citation-checks">${[[r.exact,T('Exact excerpt','引文匹配')],[r.anchored,T('Reference linked','原作对应')],[r.independent,r.independent?T('No author overlap','作者无重合'):T('Shared author','作者重合')],[r.substantive,r.substantive?T('Use or extension','实际采用或拓展'):T('Other role','其他引用用途')]].map(([ok,label])=>`<span class="${ok?'pass':'other-role'}">${ic(ok?'ok':'info',15)} ${label}</span>`).join('')}</div></div>
- ${r.eligible?`<div class="entry"><div class="tag">${T('Drafting agent · In the petition letter','起草智能体 · 申请信采用的写法')}</div><p class="letters" lang="en">${p[k]}</p><div class="wrap">${doc('petition-packet',k==='use'?'Exhibit 2(b) · E0010':'Exhibit 2(c) · E0012',pg,'link','link')}${doc('petition-body',T('Petition, p. 3','申请信第 3 页'),3)}</div></div>`:
- `<div class="entry neutral"><div class="kicker">${T('Drafting agent · Citation Report decision','起草智能体 · 引用报告如何处理')}</div><p>${k==='baseline'?T('Cite this study for a benchmark comparison. The adoption claim needs a different source.','这篇研究能证明方法被用作对照基线，无法单独证明团队将其纳入实际工作。'):k==='adjacent'?T('Leave the adoption claim out. Link each method to the team that actually used it.','不写采用这一论点。逐项核对方法和真正实施该方法的团队。'):k==='self'?T('Keep this paper in the CV and citation totals. Use an outside author’s paper to show independent uptake.','保留在履历与引用统计中。要说明外部团队实际采用了这项工作，可查看 Orr 的论文。'):T('Keep this passage as background. For a claim about actual use, look for an author who describes applying the method.','保留为背景资料。若要证明实际使用，需要找到作者描述如何应用该方法的句子。')}</p><div class="wrap">${doc('report',T('Report, p. 2','报告第 2 页'),2)}${button('set:pick:use',T('Compare with Orr','对照 Orr 的论文')+ic('arrow',16),'link')}</div></div>`}
+ ${r.eligible?`<div class="entry"><div class="tag">${T('Original petition · Independent uptake','申请信原文 · 独立采用或扩展')}</div><p class="letters" lang="en">${p[k]}</p><div class="wrap">${doc('petition-packet',k==='use'?'Exhibit 2(b) · E0010':'Exhibit 2(c) · E0012',pg,'link','link')}${doc('petition-body',T('Petition, p. 3','申请信第 3 页'),3)}</div></div>`:
+ `<div class="entry neutral"><div class="kicker">${T('Original Citation Report · Independent uptake','原始引用报告 · 独立采用或扩展')}</div><p>${k==='baseline'?T('Cite this study for a benchmark comparison. The adoption claim needs a different source.','这篇研究能证明方法被用作对照基线，无法单独证明团队将其纳入实际工作。'):k==='adjacent'?T('Leave the adoption claim out. Link each method to the team that actually used it.','不写采用这一论点。逐项核对方法和真正实施该方法的团队。'):k==='self'?T('Keep this paper in the CV and citation totals. Use an outside author’s paper to show independent uptake.','保留在履历与引用统计中。要说明外部团队实际采用了这项工作，可查看 Orr 的论文。'):T('Keep this passage as background. For a claim about actual use, look for an author who describes applying the method.','保留为背景资料。若要证明实际使用，需要找到作者描述如何应用该方法的句子。')}</p><div class="wrap">${doc('report',T('Report, p. 2','报告第 2 页'),2)}${button('set:pick:use',T('Compare with Orr','对照 Orr 的论文')+ic('arrow',16),'link')}</div></div>`}
  </div></section>
  <div class="flex proofline"><div class="fine"><b>${T('Reference check','参考文献核对')}</b> &nbsp; ${esc(r.reference)}</div>${doc('method',T('Open Vale’s paper','打开 Vale 的原作'),1,'link','book')}</div><div class="under test-link">${jump('experiment',T('Test a byline, reference or excerpt','测试作者、参考文献和原句变化'),'link')}<span>${T('The saved report stays intact.','不会修改报告原件。')}</span></div>`+
  bar('papers','ranking',T('Calculate field rankings','计算领域排名'));
@@ -395,9 +516,9 @@ function roleMap(m){
  tools:[T('Python tools','Python 工具'),'ok',T('Check the record','核对证据记录'),T('Rule checks','规则核对'),
    T('Compare the excerpt, bibliography and author list with the target paper.','核对引文、参考文献、作者名单和目标原作。'),
    T('Return a result for each check. The displayed passage matches the text. '+(row.admit?'All four checks pass.':'The combined check blocks the claim of independence.'),'逐项返回核对结果。当前引文能在原文中找到。'+(row.admit?'四项检查均通过。':'综合核对后，该记录不足以支持独立性。'))],
- writer:[T('Drafting agent','起草智能体'),'edit',T('Proposes claims and maintains exhibit links','拟定表述并维护证据页链接'),T('Writes the case record','可写入申请记录'),
+ writer:[T('Drafting agent','起草智能体'),'edit',T('Proposes claims and maintains exhibit links','拟定表述并维护证据页链接'),T('Proposes wording','拟定文稿'),
    T('Reads the CV, letters, awards, papers, check results and any objections.','读取简历、推荐信、奖项、论文、核对结果及质疑意见。'),
-   T('Proposes, narrows or withholds a claim. Only this agent writes drafts and maintains the evidence links.','决定保留、收窄或暂缓某项主张。仅起草智能体负责改写草稿和维护证据链接。')],
+   T('Keeps, narrows or withholds a claim. Links draft sentences to exhibits and asks the applicant to approve revisions.','根据证据保留、收窄或暂缓写入主张。将文稿关联到证据页，修改已确认文字前请申请人批准。')],
  research:[T('Research agent','研究智能体'),'search',T('Locates passages','定位原文'),T('Optional · Read only','可选 · 只读'),
    T('Reads authorized sources, including the original and citing papers.','按授权查看原作和引用论文等资料。'),
    T('Returns passages and page numbers. The original example links '+src.authors+'’s paper, p. 1, to '+folio+'.','返回原文与页码。本例中，'+src.authors+' 论文的第 1 页对应原附件 '+folio+'。')],
@@ -440,36 +561,42 @@ function agents(){
     <p class="testquote" lang="en">“${esc(row.excerpt)}${row.complete?'':'…'}”</p>
     <p class="fine"><span class="${row.binding?'':'changed-word'}">[${src.label}] ${esc(row.refTitle)}</span></p>
    </div>
+   <div class="role-note">${T('Citation role','引用用途')} · <b>${roleName(src.type)}</b> · ${T('Set when the example was written','编写样例时标注')}</div>
    ${editButtons()}
    ${verdictChecks(row)}
    ${decisionPanel(true)}
    <div class="cluster">${doc(k,T('Original paper, p. 1','论文原件第 1 页'))}${doc('petition-packet',T('Exhibit ','原附件 ')+folio,pg,'link','link')}${doc('petition-body',T('Petition, p. 3','申请信第 3 页'),3)}</div>
  </div></section></div>
- <div class="mode-explain">${note(D.offline?T('The diagram shows the full system. This fictional replay uses prepared wording and checks. No agents run in the browser. Changes here and in the evidence tests share one scenario and leave all PDFs intact.','图中展示完整系统。网页使用虚构材料、预先拟好的句子和核对结果。浏览器不调用智能体。这里与证据测试共享同一组假设，PDF 原件保持不变。'):T('The diagram shows the full system. The booth reruns Python checks on stored papers using fixed citation roles and prepared wording. The PDFs stay intact.','图中展示完整系统。现场版在预存论文上重跑 Python 核验，引文角色和文案均已预设。PDF 原件保持不变。'))}</div>
+ <div class="mode-explain">${note(D.offline?T('The diagram shows the full system. This fictional replay uses prepared wording and checks. No agents run in the browser. Changes here and in the evidence tests share one scenario and leave all PDFs intact.','图中展示完整系统。网页使用虚构材料、预先拟好的句子和核对结果。浏览器不调用智能体。这里与证据测试共享同一组假设，PDF 原件保持不变。'):T('The diagram shows the full system. At the booth, Python checks the stored papers. We labeled how each paper treats Vale’s method and prepared the wording in advance. The PDFs stay intact.','图中展示完整系统。现场版用 Python 重新核验预存论文。我们事先标明每篇论文如何使用 Vale 的方法，并准备了相应文案。PDF 原件保持不变。'))}</div>
  <div class="stepfoot">${button('go:materials',ic('back')+T('Applicant materials','申请材料'),'btn')}${jump('report',T('Inspect the Citation Report','对照引用报告'))}</div>`;
 }
 
 function benchmark(stats){
+ const decisionCounts=rows=>{
+   const states=rows.map(row=>disposition({k:row.key,row}).state);
+   return [rows.length,rows.filter(r=>r.literal).length,...['retain','narrow','hold'].map(v=>states.filter(x=>x===v).length)];
+ };
  const tally=rows=>[rows.length,rows.filter(r=>r.literal).length,rows.filter(r=>r.admit).length];
  const changes=stats.rows.filter(r=>r.bits!==0),orig=stats.rows.filter(r=>r.bits===0);
  const [n,txt,all]=tally(changes),[n0,txt0,all0]=tally(orig);
  const rows=[[T('Original','原始记录'),orig],[T('Reference changed','文献被替换'),changes.filter(r=>r.bits===1)],
   [T('Applicant added','署名重合'),changes.filter(r=>r.bits===2)],[T('Sentence clipped','引文截断'),changes.filter(r=>r.bits===4)],
   [T('Multiple changes','多项改动'),changes.filter(r=>![1,2,4].includes(r.bits))]];
+ const [,,,narrowed,held]=decisionCounts(changes);
  const label=T('Altered records retained for independent use or extension','仍获准用于主张独立采用或扩展的改动记录');
  return `<section class="box counts" id="comparisons">
   <div class="count-summary"><div class="count-copy"><div class="tag">${T('Controlled comparison','受控对照')}</div>
   <h2>${T('Which edits slip through?','哪些改动会被漏掉？')}</h2>
-  <p>${T('A text search kept all '+n+' altered records. Checking authors, reference titles and sentence boundaries excluded all '+n+'. Both methods kept the '+n0+' originals.','只匹配文字会保留全部 '+n+' 个改动版本。再核对署名、文献题名和句子边界后，这 '+n+' 个版本全部被排除。两种方法均保留了 '+n0+' 条原例。')}</p></div>
+  <p>${T('All '+n+' altered excerpts still matched. Adding the applicant as a coauthor allowed a narrower statement in '+narrowed+' cases. The other '+held+' required withholding attribution. Only the '+n0+' originals retained the independence claim.','全部 '+n+' 条改动引文都能匹配原文。其中 '+narrowed+' 条仅改变署名，可以写成共同研究，另 '+held+' 条需暂缓归因。只有 '+n0+' 条原始记录可以保留独立采用或扩展的主张。')}</p></div>
   <div class="count-block"><p class="fine">${label}</p><div class="count-result">
    <div><b>${txt}<small> / ${n}</small></b><span>${T('Text only','只匹配文字')}</span></div>
    <div><b>${all}<small> / ${n}</small></b><span>${T('Combined checks','综合核对')}</span></div>
   </div></div>
   </div>
   <details${S.tableOpen?' open':''}><summary>${T('View the five comparison groups','展开五组对照结果')}</summary>
-  <div class="breakdown"><table class="ratetable"><caption>${T('Records retained for independent use or extension','可用于主张独立采用或扩展的记录数')}</caption><thead><tr>${[T('Change','改动'),T('Records','记录数'),T('Text only','文字匹配'),T('Combined','综合核对')].map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
-  <tbody>${rows.map(([label,group])=>`<tr><th scope="row">${label}</th>${tally(group).map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('')}</tbody></table>
-  <p class="fine">${T('Orr and Venn each contribute one passage. Each passage has eight settings, including the original. The roles of the citations were fixed in advance. These tests measure sensitivity to edits on two examples.','Orr 和 Venn 的论文各提供一条原句。每条各有 8 种配置，包含原例。引文含义预先给定。结果仅衡量对这两条示例改动的敏感性。')}</p></div></details>
+  <div class="breakdown"><table class="ratetable"><caption>${T('Text matches and drafting decisions across 16 records','16 条记录的原文匹配和起草决定')}</caption><thead><tr>${[T('Change','改动'),T('n','条数'),T('Match','匹配'),T('Keep','保留'),T('Narrow','收窄'),T('Hold','暂缓')].map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
+  <tbody>${rows.map(([label,group])=>`<tr><th scope="row">${label}</th>${decisionCounts(group).map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('')}</tbody></table>
+  <p class="fine">${T('We labeled Orr’s passage as use and Venn’s as extension when we wrote the case. Each has eight settings. Match means the excerpt still occurs in the text. Keep preserves independence. Narrow describes joint work. Hold defers attribution until the source can be checked.','编写案例时，我们将 Orr 的引用标为采用，Venn 的引用标为扩展。每条各有八种配置。匹配指能在原文找到文字。保留指可以主张独立采用或扩展。收窄指改写为共同研究。暂缓指先核实来源再归因。')}</p></div></details>
  </section>`;
 }
 
@@ -500,7 +627,7 @@ function experiment(){
     ${paperOptions()}
     <div class="trail-ref"><b>${T('Bibliography','参考文献表')}</b> <span class="${act(1)}">${esc('['+art.label+'] '+active.refTitle)}</span></div>
     ${verdictChecks(active)}
-    <p class="fine">${T('The passage matches the text in every version. The agent also checks the cited work, the byline and the end of the sentence.','每个版本的文字都出现在原文中。智能体还核对引文指向哪项工作、谁撰写了文章、句子是否完整。')}</p>
+    <p class="fine">${T('The demo authors labeled this passage as '+(k==='use'?'use':'extension')+'. The label stays fixed while you test the reference, byline and sentence boundary.','演示作者将这段引文标注为「'+(k==='use'?'采用':'扩展')+'」。测试参考文献、作者署名和句子边界时，这一标注保持不变。')}</p>
     <div class="cluster">${doc(k,T('Citing paper','引用论文原件'))}${jump('report',T('Citation Report','引用报告'),'link')}</div>
   </div></section>
   <section class="box">
@@ -572,8 +699,9 @@ const closer=()=>button('close',ic('close',20),'icon-btn','aria-label="'+T('Clos
 function about(){
  const lines=[
  [T('What the agent does','真实智能体能做什么'),T('The applicant supplies a CV, letters, awards and other records. With research permission, the agent finds the applicant’s publications and downloads accessible articles that cite them. It checks the full text, identifies useful passages and computes field rankings.','申请人提供简历、推荐信、奖项等证据。获得研究授权后，智能体检索本人论文与引用它们的后续论文，下载可合法获取的全文，核对原文，挑选关键句并自行计算领域排名。')],
- [T('Where the applicant decides','申请人做哪些决定'),T('The applicant chooses three criteria, authorizes research and approves revisions. The drafting agent alone edits the case. A research agent can return passages and a critic agent can point out gaps. Both optional agents have read-only access. Python tools check the records.','申请人选定三项主张标准、授权检索和批准修改。只有起草智能体能修改申请文稿。研究智能体可以返回原文，核查智能体可以指出论证缺口。两个可选智能体均为只读。Python 工具负责核对记录。')],
+ [T('Where the applicant decides','申请人做哪些决定'),T('The applicant chooses three criteria, authorizes research and approves revisions. The drafting agent writes the petition and links claims to exhibits. A research agent can return passages and a critic agent can point out gaps. Both optional agents have read-only access. Python tools check the records.','申请人选定三项主张标准、授权检索和批准修改。起草智能体撰写申请信并把主张关联到附件。研究智能体可以返回原文，核查智能体可以指出论证缺口。两个可选智能体均为只读。Python 工具负责核对记录。')],
  [D.offline?T('What you can try here','网站能体验什么'):T('What runs here','本地运行什么'),D.offline?T('Explore a precomputed fictional case. Switch passages, change the ranking calculation and combine two new records. The site opens the corresponding PDFs. Everything is embedded here, with no file upload, live search or model call.','网站回放预先生成的虚构案例。可以对照引用原句，切换排名口径，勾选新的申请材料，打开每种组合对应的文书。资料全部内嵌，本页不上传文件，也不实时调用检索或大模型。'):T('This local demo checks stored full texts and decisions, recomputes rankings and verifies the selected document package. It uses prepared writing and fictional research records. It makes no external requests.','本地演示调用项目程序核验预存论文、复核引用、重算排名并检查所选文书包。文书及审核决定预先准备，外部检索用虚构记录代替。')],
+ [T('How the report suggests a source','怎样找到另一条支持证据'),T('We labeled six fictional passages as use, extension, comparison or background. The report checks the selected claim against all six. If a passage fails, it suggests a supporting one with the same role when possible, then uses report order to break ties. You choose whether to open it. The saved petition stays intact.','六条虚构引文预先标为采用、扩展、比较或背景。报告逐条检查所选主张。当前引文不支持主张时，系统优先推荐引用用途相同的支持材料，再按报告顺序选择。由你决定是否打开，原申请信保持不变。')],
  [T('How to read the numbers','排名怎样解释'),T('All names, papers, comparison groups and counts are fictional. The percentages belong to these sample groups. This research demo illustrates document preparation only.','申请人、文献和排名数据均为虚构。百分比仅描述示例群体，演示用于展示研究与文书准备过程。')]];
  $('pop').className='about';
  $('pop').innerHTML=`<div class="docbar"><h2 id="dialogTitle">${T('How EB-1A Agent works','EB-1A Agent 如何工作')}</h2>${closer()}</div><div class="pad stack">${lines.map(([label,copy])=>`<div><h3>${label}</h3><p>${copy}</p></div>`).join('')}</div>`;
@@ -641,6 +769,7 @@ document.addEventListener('click',ev=>{
   if(k==='response'&&current==='experiment'){S.letter=true;S.log=true}
   if(k==='report'&&['experiment','agents'].includes(current))S.pick=S.testPaper;
   return go(k);
+ case 'pair':S.pick=btn.dataset.next;if(['use','extend'].includes(S.pick))S.testPaper=S.pick;return render(false,v);
  case 'read':S.read=true;return render(false,'go:papers');
  case 'unread':S.read=false;return render(false,'read');
  case 'alter':S.bits=S.bits^Number(k);return render(false,v,true);
