@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-2ZlmIEarIA60vbPDlbWrQLra7kIITjuwudDdqRdUIbg='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-3SaYP9USv6O8c3FPW8Z7Xy2kvRpEbDrm8eIqd2SKwmI='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
@@ -490,7 +490,7 @@ function caseBrief(){
  const reroute=()=>selectPassage(cache.papers,k,'independent');
  const cycle=({use:'self',self:'extend',extend:'use'})[k]||reroute();
  const why={
- use:'Kest used my audit to compare decisions from the same period despite late results.',
+ use:'Kest used my audit to keep decisions in order when results arrived late.',
  extend:'Venn extended my audit to groups with too few observations for a reliable comparison.',
  self:'My follow-up counts toward my citation total. A separate team must document outside use.',
  baseline:'Marr used my audit as a benchmark and chose a different method for monitoring.',
@@ -500,8 +500,8 @@ function caseBrief(){
  const scope=fair?'Streaming fairness':'Imbalanced learning';
  const summary={none:'Kest’s paper shows use. What changed in her lab? Choose a record.',
  letter:'Kest changed the reporting rule. Ask for the counts behind the comparison.',
- log:'The groups tied overall, yet each led in a different month. Who changed the report?',
- both:'Kest asked for monthly comparisons. They showed each group in the lead once.'}[c];
+ log:'The register reveals a gap the summary hid. Who changed the report?',
+ both:'Kest changed how the lab reported results. The new report exposed the gap.'}[c];
  const opt=(id,title,on)=>button('brief:'+id,(on?ic('check',16):'')+title,'briefopt','aria-pressed="'+on+'"');
  const stage=(i,title)=>'<div class="phase"><b>'+i+'</b>'+title+'</div>';
  return `<section id="case-brief" aria-label="${'Working notes'}" class="case-brief">
